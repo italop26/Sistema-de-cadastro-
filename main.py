@@ -1,23 +1,41 @@
-cont = r = con = co = 0
+usuarios = [] # Lista dos dados que vão entrar
 
+#Função para cadastrar
+def cadastrar():
+    nome = input("Digite o nome: ")
+    idade = int(input("Digite a idade: "))
+
+    usuario = {
+        "nome": nome,
+        "idade": idade
+    }
+
+    usuarios.append(usuario)
+# Relatório dos Cadastros
+def listar():
+    print("Usuários cadastrados:")
+
+    for u in usuarios:
+        print(f"Nome: {u['nome']} | Idade: {u['idade']}")
+#Loop do sistema
 while True:
-    i = int(input('Qual sua idade? '))
-    p = ' '
-    while p not in 'MF':
-        p = str(input('Qual sua pessoa?[M/F]  ')).upper().strip()
-    if i > 18:
-        cont+=1
-    if p == 'M':
-        con += 1
-    if p == 'F' and i < 20:
-        co += 1
-    r = ' '
-    while r not in 'SN':
-        r = str(input('Quer continuar?[S/N]  ')).upper().strip()
-    if r == 'N':
+    print("1 - Cadastrar")
+    print("2 - Listar")
+    print("3 - Sair")
+
+    opcao = input("Escolha: ")
+
+    if opcao == "1":
+        cadastrar()
+
+    elif opcao == "2":
+        listar()
+
+    elif opcao == "3":
         break
 
-
-print(f'Tem {cont} pessoas maiores de 18 anos')
-print(f'Tem {con} hoomens cadastrados')
-print(f'Tem {co} mulheres com menos de 20 anos')
+    else:
+        print("Opção inválida")
+#Lista dos dados cadatrados do dia
+listar()
+print("Fim do programa")
